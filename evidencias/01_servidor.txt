@@ -1,0 +1,33 @@
+$ ~/zookeeper/bin/zkServer.sh version
+/usr/bin/java
+ZooKeeper JMX enabled by default
+Using config: /home/zeus/zookeeper/bin/../conf/zoo.cfg
+Apache ZooKeeper, version 3.9.5 2026-02-11 20:18 UTC
+
+$ ~/zookeeper/bin/zkServer.sh start
+/usr/bin/java
+ZooKeeper JMX enabled by default
+Using config: /home/zeus/zookeeper/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+
+$ ~/zookeeper/bin/zkServer.sh status
+/usr/bin/java
+ZooKeeper JMX enabled by default
+Using config: /home/zeus/zookeeper/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: standalone
+
+$ echo srvr | nc -w 2 localhost 2181
+Zookeeper version: 3.9.5-293c895a8d966a3ecb92872be4a1daf87d725da2, built on 2026-02-11 20:18 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 2
+Sent: 1
+Connections: 1
+Outstanding: 0
+Zxid: 0x0
+Mode: standalone
+Node count: 5
+
+$ ss -ltn | grep 2181
+LISTEN 0      50                               *:2181             *:*
+

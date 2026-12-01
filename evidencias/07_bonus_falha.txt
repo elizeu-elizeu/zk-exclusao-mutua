@@ -1,0 +1,49 @@
+$ ./scripts/bonus_falha.sh
+Recurso compartilhado zerado: contador = 0
+==> Bônus: cliente-A vai falhar dentro da seção crítica
+[94m[16:24:22.042] [cliente-A pid=1440] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[94m[16:24:22.053] [cliente-A pid=1440] (1) Conectado. Sessão = 0x100000160910010[0m
+[94m[16:24:22.063] [cliente-A pid=1440] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000004[0m
+[94m[16:24:22.066] [cliente-A pid=1440] (3) Fila atual: ['req-0000000004']  -> minha posição: 1[0m
+[94m[1m[16:24:22.066] [cliente-A pid=1440] *** LOCK ADQUIRIDO (esperou 0.01s)[0m
+[94m[1m[16:24:22.066] [cliente-A pid=1440] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[94m[16:24:22.066] [cliente-A pid=1440] (4) Leu contador = 0. Processando por 2.0s ...[0m
+[91m[16:24:22.348] [cliente-B pid=1445] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[91m[16:24:22.380] [cliente-B pid=1445] (1) Conectado. Sessão = 0x100000160910011[0m
+[91m[16:24:22.389] [cliente-B pid=1445] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000005[0m
+[91m[16:24:22.390] [cliente-B pid=1445] (3) Fila atual: ['req-0000000004', 'req-0000000005']  -> minha posição: 2[0m
+[91m[16:24:22.392] [cliente-B pid=1445] (3) Recurso ocupado. Aguardando a remoção de req-0000000004 ...[0m
+[96m[16:24:22.659] [cliente-C pid=1450] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[96m[16:24:22.669] [cliente-C pid=1450] (1) Conectado. Sessão = 0x100000160910012[0m
+[96m[16:24:22.683] [cliente-C pid=1450] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000006[0m
+[96m[16:24:22.685] [cliente-C pid=1450] (3) Fila atual: ['req-0000000004', 'req-0000000005', 'req-0000000006']  -> minha posição: 3[0m
+[96m[16:24:22.687] [cliente-C pid=1450] (3) Recurso ocupado. Aguardando a remoção de req-0000000005 ...[0m
+[94m[1m[16:24:24.066] [cliente-A pid=1440] XX Simulando FALHA dentro da seção crítica (processo morre sem liberar)[0m
+[91m[16:24:30.038] [cliente-B pid=1445] (3) Watch disparado: req-0000000004 -> DELETED[0m
+[91m[16:24:30.041] [cliente-B pid=1445] (3) Fila atual: ['req-0000000005', 'req-0000000006']  -> minha posição: 1[0m
+[91m[1m[16:24:30.041] [cliente-B pid=1445] *** LOCK ADQUIRIDO (esperou 7.66s)[0m
+[91m[1m[16:24:30.042] [cliente-B pid=1445] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[91m[16:24:30.042] [cliente-B pid=1445] (4) Leu contador = 0. Processando por 3.0s ...[0m
+[91m[16:24:33.044] [cliente-B pid=1445] (4) Escreveu contador = 1[0m
+[91m[1m[16:24:33.044] [cliente-B pid=1445] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[91m[16:24:33.055] [cliente-B pid=1445] (5) Lock liberado: znode /trabalho-sd/lock/req-0000000005 apagado[0m
+[96m[16:24:33.056] [cliente-C pid=1450] (3) Watch disparado: req-0000000005 -> DELETED[0m
+[91m[16:24:33.062] [cliente-B pid=1445] !! Sessão perdida: znodes efêmeros desta sessão foram apagados[0m
+[96m[16:24:33.062] [cliente-C pid=1450] (3) Fila atual: ['req-0000000006']  -> minha posição: 1[0m
+[96m[1m[16:24:33.062] [cliente-C pid=1450] *** LOCK ADQUIRIDO (esperou 10.39s)[0m
+[91m[16:24:33.062] [cliente-B pid=1445] Desconectado. Fim.[0m
+[96m[1m[16:24:33.062] [cliente-C pid=1450] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[96m[16:24:33.062] [cliente-C pid=1450] (4) Leu contador = 1. Processando por 3.0s ...[0m
+[96m[16:24:36.063] [cliente-C pid=1450] (4) Escreveu contador = 2[0m
+[96m[1m[16:24:36.063] [cliente-C pid=1450] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[96m[16:24:36.071] [cliente-C pid=1450] (5) Lock liberado: znode /trabalho-sd/lock/req-0000000006 apagado[0m
+[96m[16:24:36.077] [cliente-C pid=1450] !! Sessão perdida: znodes efêmeros desta sessão foram apagados[0m
+[96m[16:24:36.077] [cliente-C pid=1450] Desconectado. Fim.[0m
+
+================ RESULTADO ================
+contador.txt = 2   (esperado: 2 (A morreu antes de escrever))
+recurso.log:
+16:24:33.044  cliente-B  pid=1445    contador 0 -> 1
+16:24:36.063  cliente-C  pid=1450    contador 1 -> 2
+===========================================
+

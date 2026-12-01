@@ -1,0 +1,54 @@
+$ ./scripts/teste2_concorrente.sh
+Recurso compartilhado zerado: contador = 0
+==> Teste 2: disparando 3 clientes com 0,3 s de intervalo
+[94m[16:24:02.240] [cliente-A pid=1393] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[94m[16:24:02.251] [cliente-A pid=1393] (1) Conectado. Sessão = 0x10000016091000c[0m
+[94m[16:24:02.259] [cliente-A pid=1393] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000001[0m
+[94m[16:24:02.260] [cliente-A pid=1393] (3) Fila atual: ['req-0000000001']  -> minha posição: 1[0m
+[94m[1m[16:24:02.260] [cliente-A pid=1393] *** LOCK ADQUIRIDO (esperou 0.01s)[0m
+[94m[1m[16:24:02.261] [cliente-A pid=1393] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[94m[16:24:02.261] [cliente-A pid=1393] (4) Leu contador = 0. Processando por 4.0s ...[0m
+[91m[16:24:02.550] [cliente-B pid=1400] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[91m[16:24:02.559] [cliente-B pid=1400] (1) Conectado. Sessão = 0x10000016091000d[0m
+[91m[16:24:02.567] [cliente-B pid=1400] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000002[0m
+[91m[16:24:02.569] [cliente-B pid=1400] (3) Fila atual: ['req-0000000001', 'req-0000000002']  -> minha posição: 2[0m
+[91m[16:24:02.572] [cliente-B pid=1400] (3) Recurso ocupado. Aguardando a remoção de req-0000000001 ...[0m
+[96m[16:24:02.853] [cliente-C pid=1405] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[96m[16:24:02.862] [cliente-C pid=1405] (1) Conectado. Sessão = 0x10000016091000e[0m
+[96m[16:24:02.870] [cliente-C pid=1405] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000003[0m
+[96m[16:24:02.872] [cliente-C pid=1405] (3) Fila atual: ['req-0000000001', 'req-0000000002', 'req-0000000003']  -> minha posição: 3[0m
+[96m[16:24:02.873] [cliente-C pid=1405] (3) Recurso ocupado. Aguardando a remoção de req-0000000002 ...[0m
+[94m[16:24:06.261] [cliente-A pid=1393] (4) Escreveu contador = 1[0m
+[94m[1m[16:24:06.261] [cliente-A pid=1393] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[91m[16:24:06.269] [cliente-B pid=1400] (3) Watch disparado: req-0000000001 -> DELETED[0m
+[94m[16:24:06.269] [cliente-A pid=1393] (5) Lock liberado: znode /trabalho-sd/lock/req-0000000001 apagado[0m
+[91m[16:24:06.271] [cliente-B pid=1400] (3) Fila atual: ['req-0000000002', 'req-0000000003']  -> minha posição: 1[0m
+[91m[1m[16:24:06.271] [cliente-B pid=1400] *** LOCK ADQUIRIDO (esperou 3.71s)[0m
+[91m[1m[16:24:06.271] [cliente-B pid=1400] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[91m[16:24:06.272] [cliente-B pid=1400] (4) Leu contador = 1. Processando por 4.0s ...[0m
+[94m[16:24:06.276] [cliente-A pid=1393] !! Sessão perdida: znodes efêmeros desta sessão foram apagados[0m
+[94m[16:24:06.276] [cliente-A pid=1393] Desconectado. Fim.[0m
+[91m[16:24:10.272] [cliente-B pid=1400] (4) Escreveu contador = 2[0m
+[91m[1m[16:24:10.272] [cliente-B pid=1400] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[96m[16:24:10.279] [cliente-C pid=1405] (3) Watch disparado: req-0000000002 -> DELETED[0m
+[91m[16:24:10.279] [cliente-B pid=1400] (5) Lock liberado: znode /trabalho-sd/lock/req-0000000002 apagado[0m
+[96m[16:24:10.285] [cliente-C pid=1405] (3) Fila atual: ['req-0000000003']  -> minha posição: 1[0m
+[96m[1m[16:24:10.285] [cliente-C pid=1405] *** LOCK ADQUIRIDO (esperou 7.42s)[0m
+[96m[1m[16:24:10.285] [cliente-C pid=1405] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[96m[16:24:10.285] [cliente-C pid=1405] (4) Leu contador = 2. Processando por 4.0s ...[0m
+[91m[16:24:10.286] [cliente-B pid=1400] !! Sessão perdida: znodes efêmeros desta sessão foram apagados[0m
+[91m[16:24:10.286] [cliente-B pid=1400] Desconectado. Fim.[0m
+[96m[16:24:14.286] [cliente-C pid=1405] (4) Escreveu contador = 3[0m
+[96m[1m[16:24:14.286] [cliente-C pid=1405] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[96m[16:24:14.295] [cliente-C pid=1405] (5) Lock liberado: znode /trabalho-sd/lock/req-0000000003 apagado[0m
+[96m[16:24:14.301] [cliente-C pid=1405] !! Sessão perdida: znodes efêmeros desta sessão foram apagados[0m
+[96m[16:24:14.301] [cliente-C pid=1405] Desconectado. Fim.[0m
+
+================ RESULTADO ================
+contador.txt = 3   (esperado: 3)
+recurso.log:
+16:24:06.261  cliente-A  pid=1393    contador 0 -> 1
+16:24:10.272  cliente-B  pid=1400    contador 1 -> 2
+16:24:14.286  cliente-C  pid=1405    contador 2 -> 3
+===========================================
+

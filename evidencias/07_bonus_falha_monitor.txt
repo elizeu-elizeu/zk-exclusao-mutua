@@ -1,0 +1,18 @@
+Monitorando /trabalho-sd/lock em 127.0.0.1:2181 (Ctrl+C para sair)
+
+[16:24:20.044] fila vazia - recurso LIVRE
+[16:24:22.065] 1 znode(s) na fila:
+    req-0000000004  cliente-A pid=1440     DONO DO LOCK
+[16:24:22.390] 2 znode(s) na fila:
+    req-0000000004  cliente-A pid=1440     DONO DO LOCK
+    req-0000000005  cliente-B pid=1445     esperando (vigia req-0000000004)
+[16:24:22.685] 3 znode(s) na fila:
+    req-0000000004  cliente-A pid=1440     DONO DO LOCK
+    req-0000000005  cliente-B pid=1445     esperando (vigia req-0000000004)
+    req-0000000006  cliente-C pid=1450     esperando (vigia req-0000000005)
+[16:24:30.040] 2 znode(s) na fila:
+    req-0000000005  cliente-B pid=1445     DONO DO LOCK
+    req-0000000006  cliente-C pid=1450     esperando (vigia req-0000000005)
+[16:24:33.057] 1 znode(s) na fila:
+    req-0000000006  cliente-C pid=1450     DONO DO LOCK
+[16:24:36.073] fila vazia - recurso LIVRE

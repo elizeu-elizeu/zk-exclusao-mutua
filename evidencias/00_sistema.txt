@@ -1,0 +1,6 @@
+Linux zezeu 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 GNU/Linux
+openjdk version "25.0.4" 2026-07-21
+OpenJDK Runtime Environment (build 25.0.4+7-1-Debian)
+OpenJDK 64-Bit Server VM (build 25.0.4+7-1-Debian, mixed mode, sharing)
+python 3.14.7 | kazoo 2.11.0
+Version: 2.11.0

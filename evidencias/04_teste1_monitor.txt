@@ -1,0 +1,6 @@
+Monitorando /trabalho-sd/lock em 127.0.0.1:2181 (Ctrl+C para sair)
+
+[16:23:54.167] fila vazia - recurso LIVRE
+[16:23:56.164] 1 znode(s) na fila:
+    req-0000000000  cliente-A pid=1372     DONO DO LOCK
+[16:23:59.176] fila vazia - recurso LIVRE

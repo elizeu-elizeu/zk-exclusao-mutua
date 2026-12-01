@@ -1,0 +1,64 @@
+/usr/bin/java
+Connecting to 127.0.0.1:2181
+2026-12-01 16:23:53,643 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:zookeeper.version=3.9.5-293c895a8d966a3ecb92872be4a1daf87d725da2, built on 2026-02-11 20:18 UTC
+2026-12-01 16:23:53,644 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:host.name=zezeu.localdomain
+2026-12-01 16:23:53,644 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.version=25.0.4
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.vendor=Debian
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.home=/usr/lib/jvm/java-25-openjdk-amd64
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.class.path=/home/zeus/zookeeper/bin/../zookeeper-metrics-providers/zookeeper-prometheus-metrics/target/classes:/home/zeus/zookeeper/bin/../zookeeper-server/target/classes:/home/zeus/zookeeper/bin/../build/classes:/home/zeus/zookeeper/bin/../zookeeper-metrics-providers/zookeeper-prometheus-metrics/target/lib/*.jar:/home/zeus/zookeeper/bin/../zookeeper-server/target/lib/*.jar:/home/zeus/zookeeper/bin/../build/lib/*.jar:/home/zeus/zookeeper/bin/../lib/zookeeper-prometheus-metrics-3.9.5.jar:/home/zeus/zookeeper/bin/../lib/zookeeper-jute-3.9.5.jar:/home/zeus/zookeeper/bin/../lib/zookeeper-3.9.5.jar:/home/zeus/zookeeper/bin/../lib/snappy-java-1.1.10.5.jar:/home/zeus/zookeeper/bin/../lib/slf4j-api-2.0.13.jar:/home/zeus/zookeeper/bin/../lib/simpleclient_servlet-0.9.0.jar:/home/zeus/zookeeper/bin/../lib/simpleclient_hotspot-0.9.0.jar:/home/zeus/zookeeper/bin/../lib/simpleclient_common-0.9.0.jar:/home/zeus/zookeeper/bin/../lib/simpleclient-0.9.0.jar:/home/zeus/zookeeper/bin/../lib/netty-transport-native-unix-common-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-transport-native-epoll-4.1.130.Final-linux-x86_64.jar:/home/zeus/zookeeper/bin/../lib/netty-transport-classes-epoll-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-transport-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-classes-2.0.74.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-boringssl-static-2.0.74.Final-windows-x86_64.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-boringssl-static-2.0.74.Final-osx-x86_64.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-boringssl-static-2.0.74.Final-osx-aarch_64.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-boringssl-static-2.0.74.Final-linux-x86_64.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-boringssl-static-2.0.74.Final-linux-aarch_64.jar:/home/zeus/zookeeper/bin/../lib/netty-tcnative-boringssl-static-2.0.74.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-resolver-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-handler-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-common-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-codec-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/netty-buffer-4.1.130.Final.jar:/home/zeus/zookeeper/bin/../lib/metrics-core-4.1.12.1.jar:/home/zeus/zookeeper/bin/../lib/logback-core-1.3.15.jar:/home/zeus/zookeeper/bin/../lib/logback-classic-1.3.15.jar:/home/zeus/zookeeper/bin/../lib/jline-3.25.1.jar:/home/zeus/zookeeper/bin/../lib/jetty-util-ajax-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/jetty-util-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/jetty-servlet-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/jetty-server-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/jetty-security-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/jetty-io-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/jetty-http-9.4.58.v20250814.jar:/home/zeus/zookeeper/bin/../lib/javax.servlet-api-3.1.0.jar:/home/zeus/zookeeper/bin/../lib/jackson-databind-2.15.2.jar:/home/zeus/zookeeper/bin/../lib/jackson-core-2.15.2.jar:/home/zeus/zookeeper/bin/../lib/jackson-annotations-2.15.2.jar:/home/zeus/zookeeper/bin/../lib/commons-io-2.17.0.jar:/home/zeus/zookeeper/bin/../lib/commons-cli-1.5.0.jar:/home/zeus/zookeeper/bin/../lib/audience-annotations-0.12.0.jar:/home/zeus/zookeeper/bin/../zookeeper-*.jar:/home/zeus/zookeeper/bin/../zookeeper-server/src/main/resources/lib/*.jar:/home/zeus/zookeeper/bin/../conf:
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.library.path=/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.io.tmpdir=/tmp
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.compiler=<NA>
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.name=Linux
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.arch=amd64
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.version=6.6.87.2-microsoft-standard-WSL2
+2026-12-01 16:23:53,645 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.name=zeus
+2026-12-01 16:23:53,646 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.home=/home/zeus
+2026-12-01 16:23:53,646 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.dir=/home/zeus/zk-exclusao-mutua
+2026-12-01 16:23:53,646 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.free=236MB
+2026-12-01 16:23:53,646 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.max=256MB
+2026-12-01 16:23:53,646 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.total=250MB
+2026-12-01 16:23:53,647 [myid:] - INFO  [main:o.a.z.ZooKeeper@635] - Initiating client connection, connectString=127.0.0.1:2181 sessionTimeout=30000 watcher=org.apache.zookeeper.ZooKeeperMain$MyWatcher@44a664f2
+2026-12-01 16:23:53,650 [myid:] - INFO  [main:o.a.z.c.X509Util@93] - Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation
+2026-12-01 16:23:53,742 [myid:] - INFO  [main:o.a.z.c.X509Util@115] - Default TLS protocol is TLSv1.3, supported TLS protocols are [TLSv1.3, TLSv1.2, TLSv1.1, TLSv1, SSLv3, SSLv2Hello]
+2026-12-01 16:23:53,745 [myid:] - INFO  [main:o.a.z.ClientCnxnSocket@235] - jute.maxbuffer value is 1048575 Bytes
+2026-12-01 16:23:53,749 [myid:] - INFO  [main:o.a.z.ClientCnxn@1734] - zookeeper.request.timeout value is 0. feature enabled=false
+Welcome to ZooKeeper!
+JLine support is enabled
+2026-12-01 16:23:53,751 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1170] - Opening socket connection to server localhost/127.0.0.1:2181.
+2026-12-01 16:23:53,751 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1172] - SASL config status: Will not attempt to authenticate using SASL (unknown error)
+2026-12-01 16:23:53,754 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1006] - Socket connection established, initiating session, client: /127.0.0.1:45140, server: localhost/127.0.0.1:2181
+2026-12-01 16:23:53,762 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2181, session id = 0x100000160910008, negotiated timeout = 30000
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null zxid: -1
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/zeus/zookeeper/lib/jline-3.25.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Dec 01, 2026 4:23:53 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[zk: 127.0.0.1:2181(CONNECTED) 0] Created /fila
+[zk: 127.0.0.1:2181(CONNECTED) 1] Created /fila/req-0000000000
+[zk: 127.0.0.1:2181(CONNECTED) 2] Created /fila/req-0000000001
+[zk: 127.0.0.1:2181(CONNECTED) 3] [req-0000000000, req-0000000001]
+[zk: 127.0.0.1:2181(CONNECTED) 4] cZxid = 0xd
+ctime = Tue Dec 01 16:23:53 GMT-03:00 2026
+mZxid = 0xd
+mtime = Tue Dec 01 16:23:53 GMT-03:00 2026
+pZxid = 0xd
+cversion = 0
+dataVersion = 0
+aclVersion = 0
+ephemeralOwner = 0x100000160910008
+dataLength = 1
+numChildren = 0
+[zk: 127.0.0.1:2181(CONNECTED) 5] [zk: 127.0.0.1:2181(CONNECTED) 6] 
+WATCHER::
+
+WatchedEvent state:Closed type:None path:null zxid: -1
+2026-12-01 16:23:54,079 [myid:] - INFO  [main-EventThread:o.a.z.ClientCnxn$EventThread@556] - EventThread shut down for session: 0x100000160910008
+2026-12-01 16:23:54,079 [myid:] - INFO  [main:o.a.z.ZooKeeper@1230] - Session: 0x100000160910008 closed
+2026-12-01 16:23:54,080 [myid:] - INFO  [main:o.a.z.u.ServiceUtils@45] - Exiting JVM with code 0

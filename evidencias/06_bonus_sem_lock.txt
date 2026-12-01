@@ -1,0 +1,30 @@
+$ ./scripts/bonus_sem_lock.sh
+Recurso compartilhado zerado: contador = 0
+==> Bônus: 3 clientes SEM exclusão mútua
+[94m[16:24:15.364] [cliente-A pid=1420] !!! Modo SEM LOCK (sem ZooKeeper): entrando direto na seção crítica[0m
+[94m[1m[16:24:15.364] [cliente-A pid=1420] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[94m[16:24:15.364] [cliente-A pid=1420] (4) Leu contador = 0. Processando por 4.0s ...[0m
+[91m[16:24:15.671] [cliente-B pid=1422] !!! Modo SEM LOCK (sem ZooKeeper): entrando direto na seção crítica[0m
+[91m[1m[16:24:15.671] [cliente-B pid=1422] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[91m[16:24:15.671] [cliente-B pid=1422] (4) Leu contador = 0. Processando por 4.0s ...[0m
+[96m[16:24:15.971] [cliente-C pid=1424] !!! Modo SEM LOCK (sem ZooKeeper): entrando direto na seção crítica[0m
+[96m[1m[16:24:15.971] [cliente-C pid=1424] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[96m[16:24:15.971] [cliente-C pid=1424] (4) Leu contador = 0. Processando por 4.0s ...[0m
+[94m[16:24:19.364] [cliente-A pid=1420] (4) Escreveu contador = 1[0m
+[94m[1m[16:24:19.364] [cliente-A pid=1420] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[94m[16:24:19.364] [cliente-A pid=1420] Desconectado. Fim.[0m
+[91m[16:24:19.673] [cliente-B pid=1422] (4) Escreveu contador = 1[0m
+[91m[1m[16:24:19.673] [cliente-B pid=1422] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[91m[16:24:19.673] [cliente-B pid=1422] Desconectado. Fim.[0m
+[96m[16:24:19.973] [cliente-C pid=1424] (4) Escreveu contador = 1[0m
+[96m[1m[16:24:19.973] [cliente-C pid=1424] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[96m[16:24:19.973] [cliente-C pid=1424] Desconectado. Fim.[0m
+
+================ RESULTADO ================
+contador.txt = 1   (esperado: 3, mas deve sair 1 (condição de corrida))
+recurso.log:
+16:24:19.364  cliente-A  pid=1420    contador 0 -> 1
+16:24:19.673  cliente-B  pid=1422    contador 0 -> 1
+16:24:19.973  cliente-C  pid=1424    contador 0 -> 1
+===========================================
+

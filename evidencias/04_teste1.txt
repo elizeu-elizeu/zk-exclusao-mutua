@@ -1,0 +1,22 @@
+$ ./scripts/teste1_individual.sh
+Recurso compartilhado zerado: contador = 0
+==> Teste 1: executando UM cliente
+[94m[16:23:56.143] [cliente-A pid=1372] (1) Conectando ao ZooKeeper em 127.0.0.1:2181 ...[0m
+[94m[16:23:56.152] [cliente-A pid=1372] (1) Conectado. Sessão = 0x10000016091000a[0m
+[94m[16:23:56.161] [cliente-A pid=1372] (2) Pedido registrado: znode EFÊMERO+SEQUENCIAL /trabalho-sd/lock/req-0000000000[0m
+[94m[16:23:56.163] [cliente-A pid=1372] (3) Fila atual: ['req-0000000000']  -> minha posição: 1[0m
+[94m[1m[16:23:56.163] [cliente-A pid=1372] *** LOCK ADQUIRIDO (esperou 0.01s)[0m
+[94m[1m[16:23:56.163] [cliente-A pid=1372] >>> ENTROU NA SEÇÃO CRÍTICA[0m
+[94m[16:23:56.163] [cliente-A pid=1372] (4) Leu contador = 0. Processando por 3.0s ...[0m
+[94m[16:23:59.164] [cliente-A pid=1372] (4) Escreveu contador = 1[0m
+[94m[1m[16:23:59.164] [cliente-A pid=1372] <<< SAIU DA SEÇÃO CRÍTICA[0m
+[94m[16:23:59.170] [cliente-A pid=1372] (5) Lock liberado: znode /trabalho-sd/lock/req-0000000000 apagado[0m
+[94m[16:23:59.175] [cliente-A pid=1372] !! Sessão perdida: znodes efêmeros desta sessão foram apagados[0m
+[94m[16:23:59.175] [cliente-A pid=1372] Desconectado. Fim.[0m
+
+================ RESULTADO ================
+contador.txt = 1   (esperado: 1)
+recurso.log:
+16:23:59.164  cliente-A  pid=1372    contador 0 -> 1
+===========================================
+
